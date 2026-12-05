@@ -1,5 +1,3 @@
-mod constants;
-
 use battery::Manager;
 use colored::{ColoredString, Colorize};
 use core_graphics::display::{CGDisplay, CGMainDisplayID};
@@ -12,19 +10,21 @@ use sysctl::Sysctl;
 
 use crate::macfetch::utils::{ctl, host};
 
+use super::theme::{Pink, BLUSH, PINK, ROSE};
 use super::utils::cache;
 
 pub fn machine() -> ColoredString {
     let (username, hostname) = host::get_host_info();
 
-    format!("{}@{}", username.bold().green(), hostname.bold().green()).normal()
+    ROSE.paint(format!("{username}@{hostname}").bold()).normal()
 }
 
 pub fn separator() -> ColoredString {
     let (username, hostname) = host::get_host_info();
-    let separator = String::from("-").repeat(username.len() + hostname.len() + 1);
+    let width = username.chars().count() + hostname.chars().count() + 1;
+    let line = "─".repeat(width.saturating_sub(2));
 
-    separator.normal()
+    PINK.paint(format!("✧{line}✧").normal()).normal()
 }
 
 pub fn os() -> ColoredString {
@@ -204,25 +204,34 @@ pub fn memory() -> ColoredString {
 }
 
 pub fn dark_colors() -> ColoredString {
-    let mut blocks = String::new();
-
-    for i in 40..=47 {
-        blocks.push_str(&format!("\x1b[{}m   ", i));
-    }
-
-    blocks.push_str("\x1b[0m");
-    blocks.normal()
+    pink_hearts(&[
+        Pink(159, 44, 103, 125),
+        Pink(178, 55, 113, 132),
+        ROSE,
+        Pink(211, 83, 141, 169),
+        PINK,
+        Pink(229, 120, 172, 205),
+    ])
 }
 
 pub fn light_colors() -> ColoredString {
-    let mut blocks = String::new();
+    pink_hearts(&[
+        Pink(233, 126, 170, 204),
+        BLUSH,
+        Pink(244, 161, 195, 218),
+        Pink(248, 181, 206, 212),
+        Pink(251, 201, 220, 217),
+        Pink(255, 222, 233, 225),
+    ])
+}
 
-    for i in 100..=107 {
-        blocks.push_str(&format!("\x1b[{}m{}", i, constants::COLOR_BLOCK_CHARACTER));
-    }
-
-    blocks.push_str("\x1b[0m");
-    blocks.normal()
+fn pink_hearts(colors: &[Pink]) -> ColoredString {
+    colors
+        .iter()
+        .map(|color| color.paint("♥".normal()))
+        .collect::<Vec<_>>()
+        .join("  ")
+        .normal()
 }
 
 pub fn empty() -> ColoredString {
@@ -230,7 +239,7 @@ pub fn empty() -> ColoredString {
 }
 
 fn titled_segment(name: &str, out: String) -> ColoredString {
-    format!("{}: {}", name.bold().yellow(), out).normal()
+    format!("{}: {}", ROSE.paint(name.bold()), out).normal()
 }
 
 #[cfg(test)]
@@ -265,16 +274,12 @@ mod tests {
     }
 
     #[test]
-    fn test_dark_colors_has_reset_code() {
-        let result = dark_colors();
-        let plain = result.to_string();
-        assert!(plain.contains("\x1b[0m"));
+    fn test_dark_colors_has_six_hearts() {
+        assert_eq!(dark_colors().matches('♥').count(), 6);
     }
 
     #[test]
-    fn test_light_colors_has_reset_code() {
-        let result = light_colors();
-        let plain = result.to_string();
-        assert!(plain.contains("\x1b[0m"));
+    fn test_light_colors_has_six_hearts() {
+        assert_eq!(light_colors().matches('♥').count(), 6);
     }
 }

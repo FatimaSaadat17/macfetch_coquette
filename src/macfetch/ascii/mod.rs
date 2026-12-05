@@ -1,47 +1,53 @@
 pub mod constants;
 
-use colored::{ColoredString, Colorize};
+use super::theme::{Pink, BLUSH, PINK, ROSE};
 
-pub fn generate_logo(name: &str) -> Vec<ColoredString> {
+pub fn generate_logo(name: &str) -> Vec<(&'static str, Option<Pink>)> {
     match name {
-        constants::GABRIEL => vec![
-            "            .xWXc ".bold(),
-            "            :XMMx.".bold(),
-            "    .;lodddkXMMX: ".bold(),
-            "  'dKWMMMMMMMMXc  ".bold(),
-            " :KMMNkWMMWXWMWx. ".bold(),
-            "'0MMKK'    'KWMWo ".bold(),
-            ":XMMx:      :XMMx.".bold(),
-            "'0MMXc.    .xWMNl ".bold(),
-            " ;KMMNOollxKWMNd. ".bold(),
-            "  .o0NMMMMMMMWx.  ".bold(),
-            "    .,clodkXMMNo. ".bold(),
-            " .';.      'kWMNl ".bold(),
-            ",KMNl       :XMMx.".bold(),
-            ",KMM0;     .dWMWo ".bold(),
-            " cXMMXxcmxoOWMWk. ".bold(),
-            "  ,xXWMMMMMMW0l.  ".bold(),
-            "   .;xXWMWN0l.    ".bold(),
-        ],
-        _ => vec![
-            "                    'c.       ".bold().green(),
-            "                 ,xNMM.       ".bold().green(),
-            "               .OMMMMo        ".bold().green(),
-            "               OMMM0,         ".bold().green(),
-            "     .;loddo:' loolloddol;.   ".bold().green(),
-            "   cKMMMMMMMMMMNWMMMMMMMMMM0: ".bold().green(),
-            " .KMMMMMMMMMMMMMMMMMMMMMMMWd. ".bold().yellow(),
-            " XMMMMMMMMMMMMMMMMMMMMMMMX.   ".bold().yellow(),
-            ";MMMMMMMMMMMMMMMMMMMMMMMM:    ".bold().red(),
-            ":MMMMMMMMMMMMMMMMMMMMMMMM:    ".bold().red(),
-            ".MMMMMMMMMMMMMMMMMMMMMMMMX.   ".bold().red(),
-            " kMMMMMMMMMMMMMMMMMMMMMMMMWd. ".bold().red(),
-            ".XMMMMMMMMMMMMMMMMMMMMMMMMMMk ".bold().blue(),
-            "  .XMMMMMMMMMMMMMMMMMMMMMMMMK.".bold().blue(),
-            "    kMMMMMMMMMMMMMMMMMMMMMMd  ".bold().magenta(),
-            "     ;KMMMMMMMWXXWMMMMMMMk.   ".bold().magenta(),
-            "       .cooc,.    .,coo:.     ".bold().magenta(),
-        ],
+        constants::GABRIEL => [
+            "            .xWXc ",
+            "            :XMMx.",
+            "    .;lodddkXMMX: ",
+            "  'dKWMMMMMMMMXc  ",
+            " :KMMNkWMMWXWMWx. ",
+            "'0MMKK'    'KWMWo ",
+            ":XMMx:      :XMMx.",
+            "'0MMXc.    .xWMNl ",
+            " ;KMMNOollxKWMNd. ",
+            "  .o0NMMMMMMMWx.  ",
+            "    .,clodkXMMNo. ",
+            " .';.      'kWMNl ",
+            ",KMNl       :XMMx.",
+            ",KMM0;     .dWMWo ",
+            " cXMMXxcmxoOWMWk. ",
+            "  ,xXWMMMMMMW0l.  ",
+            "   .;xXWMWN0l.    ",
+        ]
+        .into_iter()
+        .map(|line| (line, None))
+        .collect(),
+        _ => [
+            ("      .--.   .--.       'c.", PINK),
+            (r"  *   \   `-'   /    ,xNMM.", PINK),
+            ("       >--(o)--<   .OMMMMo", ROSE),
+            (r"      /__.-^-.__\  OMMM0,", ROSE),
+            (r"          /_/ \_\        *", PINK),
+            ("     .;loddo:' loolloddol;.", BLUSH),
+            ("   cKMMMMMMMMMMNWMMMMMMMMMM0:", BLUSH),
+            (" .KMMMMMMMMMMMMMMMMMMMMMMMWd.", BLUSH),
+            (" XMMMMMMMMMMMMMMMMMMMMMMMX.", BLUSH),
+            (";MMMMMMMMMMMMMMMMMMMMMMMM:", PINK),
+            (":MMMMMMMMMMMMMMMMMMMMMMMM:", PINK),
+            (".MMMMMMMMMMMMMMMMMMMMMMMMX.", PINK),
+            (" kMMMMMMMMMMMMMMMMMMMMMMMMWd.", PINK),
+            (".XMMMMMMMMMMMMMMMMMMMMMMMMMMk", ROSE),
+            ("  .XMMMMMMMMMMMMMMMMMMMMMMMMK.", ROSE),
+            ("    kMMMMMMMMMWXXWMMMMMMMMd", ROSE),
+            ("       .cooc,.    .,coo:.", ROSE),
+        ]
+        .into_iter()
+        .map(|(line, color)| (line, Some(color)))
+        .collect(),
     }
 }
 
